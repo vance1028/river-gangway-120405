@@ -24,3 +24,4 @@
 - `level`。epoch、readingMm、intervalMs 与 datumWell，intervalMs 供校准或时间不确定期间使用。
 - `ramp`。end、locked 与 tickMs。end 为 east、west 或 track。locked 描述定位销。acceptedMove 可标明踏板接受至哪处泊位，接受后即保留轨道，直到实际到位才能接受变更。
 - `ruler`。berth、riseMm、gapMm、intervalMs 和 receivedMs 由值班员带着物理泊位复核上报。记录可有 validThroughMs，船仍在同一锁缆位且水位变化在原评估界限内时才延续适用。录入可延迟，证据只对应所测船位和范围。
+

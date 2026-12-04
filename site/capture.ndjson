@@ -10,3 +10,5 @@
 {"arrival":10,"device":"east-duty","kind":"ruler","data":{"berth":"east","riseMm":260,"gapMm":56,"intervalMs":[19000,23000],"receivedMs":26000,"validThroughMs":35800}}
 {"arrival":11,"device":"shore-w","kind":"moor","data":{"berth":"west","boat":"canal-9","locked":true,"tickMs":27800,"draftMm":970}}
 {"arrival":12,"device":"gangway","kind":"ramp","data":{"end":"west","locked":true,"tickMs":51200}}
+{"arrival":13,"device":"west-duty","kind":"ruler","data":{"berth":"west","riseMm":273,"gapMm":58,"intervalMs":[51600,55100],"receivedMs":51700,"validThroughMs":68500}}
+{"arrival":14,"device":"tide-a","kind":"level","data":{"epoch":"epoch-2","readingMm":744,"intervalMs":[51000,69000],"datumWell":"R"}}
