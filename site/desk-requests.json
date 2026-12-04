@@ -1,0 +1,36 @@
+[
+  {
+    "atMs": 19200,
+    "boat": "canal-7",
+    "grade": "wheel",
+    "earliestMs": 23500,
+    "latestMs": 31000,
+    "lengthMs": 8500,
+    "berths": [
+      "east"
+    ]
+  },
+  {
+    "atMs": 20000,
+    "boat": "canal-9",
+    "grade": "wheel",
+    "earliestMs": 51900,
+    "latestMs": 55000,
+    "lengthMs": 10000,
+    "berths": [
+      "west"
+    ]
+  },
+  {
+    "atMs": 20300,
+    "boat": "canal-9",
+    "grade": "walk",
+    "earliestMs": 72500,
+    "latestMs": 79000,
+    "lengthMs": 12000,
+    "berths": [
+      "east",
+      "west"
+    ]
+  }
+]

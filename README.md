@@ -1,6 +1,6 @@
 # 夜航泊位的踏板见证与登船窗口
 
-旧城河岸有两处泊位。潮位高度以岸侧基准为零，踏板运行中不能提供通行路径。 `site/contract.json` 为场地和设备资料，`site/capture.ndjson` 是现场接线台的合成录入记录。资料中的名称、测量值和设备标识均为合成内容。
+旧城河岸有两处泊位。潮位高度以岸侧基准为零，踏板运行中不能提供通行路径。 `site/contract.json` 为场地和设备资料，`site/capture.ndjson` 是现场接线台的合成录入记录。`site/desk-requests.json` 收录现场人员的来件，供选择相同场地的办理对象。资料中的名称、测量值和设备标识均为合成内容。
 
 ## 接线台
 
@@ -22,5 +22,5 @@
 - `range`。berth、rangeMm、targetHint 和 tickMs，航道上的回波包含经过该处的非本班船体。
 - `moor`。berth、boat、locked 与 tickMs 来自系缆开关，draftMm 为船端吃水。
 - `level`。epoch、readingMm、intervalMs 与 datumWell，intervalMs 供校准或时间不确定期间使用。
-- `ramp`。end、locked 与 tickMs。end 为 east、west 或 track。locked 描述定位销。
-- `ruler`。berth、riseMm、gapMm 和 intervalMs 由值班员带着物理泊位复核上报。
+- `ramp`。end、locked 与 tickMs。end 为 east、west 或 track。locked 描述定位销。acceptedMove 可标明踏板接受至哪处泊位，接受后即保留轨道，直到实际到位才能接受变更。
+- `ruler`。berth、riseMm、gapMm 和 intervalMs 由值班员带着物理泊位复核上报。录入可延迟，证据只对应所测船位和范围。

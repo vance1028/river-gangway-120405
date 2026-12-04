@@ -36,7 +36,8 @@
       27000
     ],
     "settleMs": 4200,
-    "fromBerth": "east"
+    "fromBerth": "east",
+    "canRetargetInMotion": false
   },
   "boardingGrades": {
     "wheel": {
