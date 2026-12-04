@@ -1,0 +1,15 @@
+{
+  "device": "gangway",
+  "initial": "east-locked",
+  "afterRestart": "track-unverified",
+  "commands": {
+    "west": {
+      "state": "west-locked",
+      "durationMs": 24900
+    },
+    "east": {
+      "state": "east-locked",
+      "durationMs": 27300
+    }
+  }
+}

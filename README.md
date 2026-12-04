@@ -25,3 +25,9 @@
 - `ramp`。end、locked 与 tickMs。end 为 east、west 或 track。locked 描述定位销。acceptedMove 可标明踏板接受至哪处泊位，接受后即保留轨道，直到实际到位才能接受变更。
 - `ruler`。berth、riseMm、gapMm、intervalMs 和 receivedMs 由值班员带着物理泊位复核上报。记录可有 validThroughMs，船仍在同一锁缆位且水位变化在原评估界限内时才延续适用。录入可延迟，证据只对应所测船位和范围。
 
+## 踏板终端
+
+`node tools/control-bench.mjs` 用 `site/actuator.json` 开启设备本机 HTTP 端口。可发送 `POST /command`，JSON 字段 `id`、`key`、`expectedBoot` 分别是本次操作编号、设备挡位以及判断依据的当前周期。`GET /state` 可读到 `now`、`boot`、`state` 和 `running`。`GET /events?after=0` 返回指定序号之后的设备事件。
+
+控制回包 202 代表受理，`applied` 表示动作实际到位。能自行退回的操作另有 `restored`。旧周期的请求、同编号的不同操作和设备忙时的新动作返回 409。同一周期中同编号原样重发保留该次已知状态。设备台架输入接受 `clock 毫秒`、`offline`、`online`、`restart` 和 `quit`，断网期间设备仍能完成已受理的动作，重新上电时未结束的操作会中断，初值见设备资料。定位变化会在真实移动结束以后生效。接收时间不说明轨道已腾出。重启时终端只上报未核验的轨道状态。
+
