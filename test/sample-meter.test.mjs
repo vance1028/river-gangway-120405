@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+import { meterEndpoint } from '../tools/sample-meter.mjs';
+
+test('仪表存储本地采样和校准周期，并可在掉线回来时增量读回', { timeout: 3000 }, async (context) => {
+  const spec = JSON.parse(await readFile('site/meter.json', 'utf8'));
+  const meter = meterEndpoint(spec);
+  await once(meter.server, 'listening');
+  context.after(() => meter.server.close());
+  const base = `http://127.0.0.1:${meter.server.address().port}`;
+  const point = Array.from({ length: spec.channels }, (_, i) => -30 + i * 47);
+  const sample = (values) => meter.control(JSON.stringify({ op:'sample', values }));
+  sample([point]);
+  meter.control('{"op":"offline"}');
+  assert.equal((await fetch(base + '/register')).status, 503);
+  meter.control('{"op":"zero","calib":42}');
+  sample([point, point]);
+  meter.control('{"op":"online"}');
+  const reply = await fetch(base + '/blocks?from=2&count=1');
+  const bytes = Buffer.from(await reply.arrayBuffer());
+  assert.equal(bytes.readUInt16BE(0), bytes.length - 2);
+  assert.equal(bytes.readUInt16BE(4), 42);
+  assert.equal(bytes.readUInt32BE(6), 2);
+  assert.equal(bytes.readUInt32BE(10), (spec.startTick + spec.tickStepMs) % 2 ** 32);
+  assert.equal(bytes.readUInt8(17), 2);
+  assert.equal(bytes.readInt16BE(18), -30);
+  meter.control('{"op":"restart"}');
+  const state = await (await fetch(base + '/register')).json();
+  assert.equal(state.generation, spec.startGeneration + 1);
+  assert.equal(state.last, 0);
+});

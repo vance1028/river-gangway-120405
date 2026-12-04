@@ -1,0 +1,9 @@
+{
+  "reader": "river-check",
+  "locations": [
+    "east",
+    "west"
+  ],
+  "persistent": false,
+  "maxStored": 8
+}

@@ -1,0 +1,9 @@
+{
+  "device": "shore-w",
+  "startGeneration": 8,
+  "startCalibration": 1,
+  "startTick": 4294967100,
+  "tickStepMs": 240,
+  "channels": 3,
+  "buffers": 5
+}
