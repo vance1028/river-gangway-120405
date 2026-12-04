@@ -1,0 +1,12 @@
+{"arrival":1,"device":"shore-e","kind":"range","data":{"berth":"east","rangeMm":58,"targetHint":"moving","tickMs":8000}}
+{"arrival":2,"device":"shore-e","kind":"moor","data":{"berth":"east","boat":"canal-7","locked":false,"tickMs":8240,"draftMm":1080}}
+{"arrival":3,"device":"shore-e","kind":"moor","data":{"berth":"east","boat":"canal-7","locked":true,"tickMs":11020,"draftMm":1110}}
+{"arrival":4,"device":"shore-e","kind":"range","data":{"berth":"east","rangeMm":55,"targetHint":"moored","tickMs":11200}}
+{"arrival":5,"device":"tide-a","kind":"level","data":{"epoch":"epoch-1","readingMm":1002,"intervalMs":[10000,17000],"datumWell":"R"}}
+{"arrival":6,"device":"gangway","kind":"ramp","data":{"end":"east","locked":true,"tickMs":12200}}
+{"arrival":7,"device":"tide-a","kind":"level","data":{"epoch":"epoch-2","readingMm":711,"intervalMs":[17000,25000],"datumWell":"R"}}
+{"arrival":8,"device":"shore-w","kind":"range","data":{"berth":"west","rangeMm":61,"targetHint":"moving","tickMs":23600}}
+{"arrival":9,"device":"gangway","kind":"ramp","data":{"end":"track","locked":false,"tickMs":25100}}
+{"arrival":10,"device":"east-duty","kind":"ruler","data":{"berth":"east","riseMm":260,"gapMm":56,"intervalMs":[19000,23000]}}
+{"arrival":11,"device":"shore-w","kind":"moor","data":{"berth":"west","boat":"canal-9","locked":true,"tickMs":27800,"draftMm":970}}
+{"arrival":12,"device":"gangway","kind":"ramp","data":{"end":"west","locked":true,"tickMs":51200}}

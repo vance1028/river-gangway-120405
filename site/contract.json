@@ -1,0 +1,67 @@
+{
+  "berths": {
+    "east": {
+      "deckMm": 2400,
+      "boatIds": [
+        "canal-7",
+        "canal-9"
+      ]
+    },
+    "west": {
+      "deckMm": 2110,
+      "boatIds": [
+        "canal-7",
+        "canal-9"
+      ]
+    }
+  },
+  "vessels": {
+    "canal-7": {
+      "sillAboveWaterMm": [
+        1030,
+        1190
+      ]
+    },
+    "canal-9": {
+      "sillAboveWaterMm": [
+        920,
+        1035
+      ]
+    }
+  },
+  "gangway": {
+    "lengthMm": 3600,
+    "moveMs": [
+      18000,
+      27000
+    ],
+    "settleMs": 4200,
+    "fromBerth": "east"
+  },
+  "boardingGrades": {
+    "wheel": {
+      "maxRiseMm": 290,
+      "maxGapMm": 65
+    },
+    "walk": {
+      "maxRiseMm": 475,
+      "maxGapMm": 110
+    }
+  },
+  "waterDatumMm": {
+    "epoch-1": 0,
+    "epoch-2": 350
+  },
+  "clockSkewMs": {
+    "boat": 330,
+    "shore": 110,
+    "ramp": 300
+  },
+  "types": [
+    "range",
+    "moor",
+    "level",
+    "ramp",
+    "ruler"
+  ]
+}
