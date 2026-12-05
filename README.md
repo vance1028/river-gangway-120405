@@ -2,6 +2,28 @@
 
 旧城河岸有两处泊位。潮位高度以岸侧基准为零，踏板运行中不能提供通行路径。 `site/contract.json` 为场地和设备资料，`site/capture.ndjson` 是现场接线台的合成录入记录。`site/desk-requests.json` 收录现场人员的来件，供选择相同场地的办理对象。资料中的名称、测量值和设备标识均为合成内容。
 
+## 值班台
+
+`npm run desk -- [选项]` 在回环地址开启值班台，并输出一行 `{"port":N}`。它把接线台、测距盒、读头与踏板终端的设备事实收进来，按 `lib/engine.mjs` 的口径办理“下一班靠泊 + 登船时段”。
+
+- `--feed-port 9870` 以客户端接入 `npm run feed` 的接线台，逐条收信号包。
+- `--meter-url http://127.0.0.1:PORT` 允许 `POST /meter/read` 主动读 `/register` 与 `/blocks`。
+- `--reader-port PORT` 接入 `tools/credential-reader.mjs`。
+- `--actuator`、`--requests`、`--contract`、`--reader-config` 可覆盖默认资料路径。
+
+接口（UTF-8 JSON）：
+
+- `GET /state`：台账快照（水位、量尺、系缆、踏板、回波、测距盒采样、承诺、凭据）。
+- `POST /frames`：`{"frames":[...]}` 批量送入信号包；`POST /frame` 送一条。
+- `POST /plan`：`{"requestId":0,"nowMs":51700}` 或直接给 `request` 对象，返回每泊位的可行窗口、踏板指令与到位时刻，以及不可行原因。
+- `POST /accept`：在可行窗口中落盘办理，可选 `slot` 把许可写到对应泊位读头。
+- `GET /notices?atMs=...`、`POST /dispatch`：只对实际可送达窗口给出现场通知与踏板移位。
+- `POST /pulse`、`POST /mooring/extend`：短脉冲与延长系缆的影响判定。
+- `POST /meter/blocks?location=west&siteMs=...&tick=...`：递交原始二进制记录；`POST /meter/read` 主动读表。
+- `POST /reader/scan`、`POST /reader/withdraw`、`GET /reader/audit`：现场核验与见证。
+
+办理口径写在 `docs/值班台办理口径.md`，测试在 `test/` 覆盖各设备事实的对应关系。
+
 ## 接线台
 
 支持 Node.js 22.14.0 及更新的 22.x，以及 24.x。`npm test` 核对资料编码、报文传输和断开后续发。`npm run feed` 在本机回环地址开启 TCP 接线台，并以 JSON 输出端口。也可以用 `npm run feed -- 9870` 指定端口。接线台通过 TCP 双向交换 UTF-8 NDJSON。连接方发来的每条报文都会显示在接线台输出中。

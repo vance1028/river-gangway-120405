@@ -7,6 +7,7 @@
   },
   "scripts": {
     "test": "node --test",
-    "feed": "node tools/device-feed.mjs"
+    "feed": "node tools/device-feed.mjs",
+    "desk": "node tools/desk-service.mjs"
   }
 }
